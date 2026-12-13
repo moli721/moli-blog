@@ -71,6 +71,9 @@ const CONFIG = {
   // 个人资料卡：头像右下角的状态小图标（一个表情，或图片地址）；名字链接到 URL1；
   // 右下角按钮依次是 GitHub（CONTACT_GITHUB，没有就用 URL2）、Bilibili（CONTACT_BILIBILI）、主页（URL3）
   MOLI_INFO_CARD_STATUS: '☕',
+  // 关于页的文字（JSON，在配置中心改）：tags 头像右边的标签、intro「是一名……」、pursuit 追求后面轮换的词、
+  // slogan 大号彩色的话、motto 座右铭（不填用网站简介）、specialty 特长（每行一句）、profile 个人资料 [{ label, value }]
+  MOLI_ABOUT: {},
   HEO_INFO_CARD_URL1: '/about',
   HEO_INFO_CARD_URL2: 'https://github.com/tangly1024',
   HEO_INFO_CARD_URL3: 'https://www.tangly1024.com',
