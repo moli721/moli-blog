@@ -404,7 +404,8 @@ const getSEOMeta = (props, router, locale) => {
   switch (router.route) {
     case '/':
       return {
-        title: `${siteInfo?.title} | ${siteInfo?.description}`,
+        // moli-blog 改动：首页标题用「作者 - 简介」，比如「陌离 - 心之所向，素履以往」；没填作者时用站名
+        title: `${siteConfig('AUTHOR') || siteInfo?.title} - ${siteInfo?.description}`,
         description: `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
         slug: '',
