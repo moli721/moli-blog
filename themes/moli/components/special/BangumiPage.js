@@ -2,7 +2,8 @@ import { siteConfig } from '@/lib/config'
 import { useEffect, useState } from 'react'
 import CONFIG from '../../config'
 import { fetchBangumi, groupBangumi } from '../../lib/bangumi'
-import { EmptyState, PageBanner, PageNotes } from './Shared'
+import BangumiHero from './BangumiHero'
+import { EmptyState, PageNotes } from './Shared'
 
 /**
  * 读 Bangumi 收藏的通用钩子，关于页的“在看”卡片也用它
@@ -37,18 +38,9 @@ const BangumiPage = ({ post }) => {
   const current =
     type?.statuses.find(s => s.status === status) || type?.statuses[0]
 
-  const label = type
-    ? type.statuses.map(s => `${s.name} ${s.items.length}`).join(' · ')
-    : ''
-
   return (
     <div id='moli-bangumi'>
-      <PageBanner
-        post={post}
-        label={label}
-        images={(current?.items || []).slice(0, 3).map(i => i.cover)}
-        imageFit='cover'
-      />
+      <BangumiHero post={post} type={type} />
 
       {!user && <EmptyState text='还没有设置 Bangumi 账号' />}
       {loading && <EmptyState text='正在读取…' />}

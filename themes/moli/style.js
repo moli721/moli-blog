@@ -208,6 +208,72 @@ const Style = () => {
       }
       #theme-heo .moli-banner-avatar:hover { transform: translateY(-2px) scale(1.1); }
 
+      /* —— 追番页顶部横幅 —— */
+      #theme-heo .moli-bgm-hero {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 22rem;
+        overflow: hidden;
+        padding: 2.5rem 3rem;
+        border-radius: 1.5rem;
+        background: #0c0c14;
+        color: #fff;
+        isolation: isolate;
+      }
+      #theme-heo .moli-bgm-text { position: relative; z-index: 2; min-width: 0; max-width: 34rem; }
+      #theme-heo .moli-bgm-text h1 { margin-top: 0.4rem; font-size: 3.2rem; font-weight: 800; line-height: 1.15; letter-spacing: 0.04em; }
+      #theme-heo .moli-bgm-text p { margin-top: 0.6rem; font-size: 1.05rem; opacity: 0.85; }
+      #theme-heo .moli-bgm-stats { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+      #theme-heo .moli-bgm-stats span {
+        padding: 0.2rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      #theme-heo .moli-bgm-wall {
+        position: absolute;
+        inset: -40% -10% -40% 20%;
+        z-index: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        transform: perspective(1400px) rotateX(14deg) rotateY(-16deg) rotateZ(-10deg);
+      }
+      #theme-heo .moli-bgm-wall-row { display: flex; gap: 1rem; width: max-content; animation: moli-marquee 70s linear infinite; }
+      #theme-heo .moli-bgm-wall-row.is-reverse { animation-direction: reverse; animation-duration: 85s; }
+      #theme-heo .moli-bgm-wall img {
+        width: 8.5rem;
+        height: 12rem;
+        flex: none;
+        object-fit: cover;
+        border-radius: 0.9rem;
+        box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.6);
+      }
+      #theme-heo .moli-bgm-hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          linear-gradient(90deg, #0c0c14 0%, rgba(12, 12, 20, 0.92) 28%, rgba(12, 12, 20, 0.35) 58%, rgba(12, 12, 20, 0.05) 100%),
+          linear-gradient(0deg, rgba(12, 12, 20, 0.6), transparent 35%);
+      }
+
+      @media (max-width: 767px) {
+        #theme-heo .moli-bgm-hero { min-height: 17rem; padding: 2rem 1.5rem; }
+        #theme-heo .moli-bgm-text h1 { font-size: 2.3rem; }
+        #theme-heo .moli-bgm-wall { inset: -40% -30% -40% -10%; }
+        #theme-heo .moli-bgm-hero::after { background: linear-gradient(90deg, rgba(12, 12, 20, 0.92), rgba(12, 12, 20, 0.55)); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #theme-heo .moli-bgm-wall-row { animation: none; }
+      }
+
       #theme-heo .moli-pill-button {
         display: inline-flex;
         align-items: center;
