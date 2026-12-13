@@ -2094,67 +2094,275 @@ const Style = () => {
         #theme-heo .moli-lyric-view { animation: none; }
       }
 
-      #theme-heo .moli-about-avatar {
-        width: 8rem;
-        height: 8rem;
-        border-radius: 999px;
-        padding: 4px;
-        background: rgba(255, 255, 255, 0.35);
-        box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.45);
-      }
-      #theme-heo .moli-about-tag {
-        padding: 0.3rem 0.9rem;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.16);
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        font-size: 0.875rem;
-        font-weight: 600;
-      }
-      #theme-heo .moli-about-social {
-        display: flex;
+      /* —— 关于页（参考 AnZhiYu）：头像两边挂标签，下面是大小不一的卡片 —— */
+      #theme-heo .moli-about-hero { padding: 2rem 0 1.75rem; text-align: center; }
+      #theme-heo .moli-about-top {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
         align-items: center;
-        justify-content: center;
-        width: 2.5rem;
-        height: 2.5rem;
+        gap: 1.25rem;
+        max-width: 48rem;
+        margin: 0 auto;
+      }
+      #theme-heo .moli-about-tags { display: flex; flex-direction: column; gap: 0.6rem; }
+      #theme-heo .moli-about-tags.is-left { align-items: flex-end; }
+      #theme-heo .moli-about-tags.is-right { align-items: flex-start; }
+      #theme-heo .moli-about-tags li {
+        padding: 0.3rem 0.85rem;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.16);
+        background: var(--heo-color-card);
+        border: 1px solid #e3e8f7;
+        box-shadow: 0 6px 14px -8px rgba(44, 45, 48, 0.15);
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      /* 一左一右错开一点，像参考里那样 */
+      #theme-heo .moli-about-tags.is-left li:nth-child(even) { margin-right: 1rem; }
+      #theme-heo .moli-about-tags.is-right li:nth-child(even) { margin-left: 1rem; }
+      .dark #theme-heo .moli-about-tags li { background: #1e1e1e; border-color: #3d3d3f; }
+      #theme-heo .moli-about-avatar {
+        position: relative;
+        width: 9.5rem;
+        height: 9.5rem;
+        border-radius: 999px;
+        box-shadow: 0 18px 36px -16px rgba(44, 45, 48, 0.45);
+      }
+      #theme-heo .moli-about-avatar img { width: 100%; height: 100%; border-radius: 999px; object-fit: cover; }
+      #theme-heo .moli-about-status {
+        position: absolute;
+        right: 0.25rem;
+        bottom: 0.25rem;
+        display: grid;
+        place-items: center;
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: 999px;
+        background: #fff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        font-size: 1.2rem;
+      }
+      #theme-heo .moli-about-title { margin-top: 1.25rem; font-size: 2.5rem; font-weight: 800; line-height: 1.2; }
+      #theme-heo .moli-about-bio { margin-top: 0.4rem; color: var(--heo-color-text-secondary); }
+
+      #theme-heo .moli-about-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-auto-flow: dense;
+        gap: 1rem;
+      }
+      #theme-heo .moli-about-card {
+        position: relative;
+        display: block;
+        min-height: 12rem;
+        overflow: hidden;
+        padding: 1.6rem 2rem;
+        border-radius: 1.25rem;
+        background: var(--heo-color-card);
+        border: 1px solid #e3e8f7;
+        box-shadow: 0 8px 16px -4px rgba(44, 45, 48, 0.05);
+      }
+      .dark #theme-heo .moli-about-card { background: #1e1e1e; border-color: #3d3d3f; }
+      #theme-heo .moli-about-label { font-size: 0.8rem; color: var(--heo-color-text-secondary); }
+      #theme-heo .moli-about-big { margin-top: 0.35rem; font-size: 2.1rem; font-weight: 800; line-height: 1.25; }
+
+      #theme-heo .moli-about-intro {
+        grid-column: span 8;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border: 0;
+        background: linear-gradient(120deg, #5b3bff 0%, #4f6bff 55%, #2f8fff 100%);
+        color: #fff;
+      }
+      .dark #theme-heo .moli-about-intro { background: linear-gradient(120deg, #3a27b0 0%, #3549b8 55%, #1f63b8 100%); }
+      #theme-heo .moli-about-hello { font-size: 0.95rem; opacity: 0.85; }
+      #theme-heo .moli-about-name { margin-top: 0.25rem; font-size: 2.4rem; font-weight: 800; line-height: 1.25; }
+      #theme-heo .moli-about-desc { margin-top: 0.35rem; opacity: 0.9; }
+      #theme-heo .moli-about-socials { position: absolute; right: 1.5rem; bottom: 1.25rem; display: flex; gap: 0.5rem; }
+      #theme-heo .moli-about-socials a {
+        display: grid;
+        place-items: center;
+        width: 2.3rem;
+        height: 2.3rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
         transition: background-color 0.3s, color 0.3s, transform 0.3s;
       }
-      #theme-heo .moli-about-social:hover {
-        background: #fff;
-        color: var(--heo-color-primary);
-        transform: translateY(-2px);
+      #theme-heo .moli-about-socials a:hover { background: #fff; color: #4f6bff; transform: translateY(-2px); }
+
+      #theme-heo .moli-about-pursuit { grid-column: span 4; }
+      #theme-heo .moli-about-word { height: 2.8rem; overflow: hidden; font-size: 2.1rem; font-weight: 800; line-height: 2.8rem; }
+      #theme-heo .moli-about-word span {
+        display: inline-block;
+        background: linear-gradient(90deg, #0ea5e9, #6366f1);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: moli-word-in 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.1) both;
       }
-      #theme-heo .moli-skill {
+      @keyframes moli-word-in { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
+
+      #theme-heo .moli-about-slogan {
+        grid-column: span 12;
+        display: grid;
+        place-items: center;
+        min-height: 16rem;
+        text-align: center;
+      }
+      #theme-heo .moli-about-slogan > div { font-size: clamp(2rem, 8vw, 7rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+      #theme-heo .moli-about-slogan span { display: inline-block; transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.4); }
+      #theme-heo .moli-about-slogan span:hover { transform: translateY(-0.12em) rotate(-4deg); }
+      #theme-heo .moli-about-slogan .is-space { width: 0.3em; }
+
+      #theme-heo .moli-about-skills { grid-column: span 7; padding-bottom: 1.5rem; }
+      #theme-heo .moli-about-marquee { display: grid; gap: 0.9rem; margin: 1.25rem -2rem 0; overflow: hidden; }
+      #theme-heo .moli-about-marquee-row {
+        display: flex;
+        gap: 0.9rem;
+        width: max-content;
+        animation: moli-marquee 40s linear infinite;
+      }
+      #theme-heo .moli-about-marquee-row.is-reverse { animation-direction: reverse; }
+      #theme-heo .moli-about-skills:hover .moli-about-marquee-row { animation-play-state: paused; }
+      @keyframes moli-marquee { to { transform: translateX(-50%); } }
+      #theme-heo .moli-about-skill {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 5rem;
+        height: 5rem;
+        border-radius: 1.4rem;
+        box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.35);
+      }
+      #theme-heo .moli-about-skill img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
+
+      #theme-heo .moli-about-stats {
+        grid-column: span 5;
+        border: 0;
+        background: linear-gradient(140deg, #0b1220 0%, #16213e 60%, #1f2f57 100%);
+        color: #fff;
+      }
+      .dark #theme-heo .moli-about-stats { background: linear-gradient(140deg, #070b14 0%, #101a30 60%, #182645 100%); }
+      #theme-heo .moli-about-stats .moli-about-label { color: rgba(255, 255, 255, 0.6); }
+      #theme-heo .moli-about-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1.5rem; margin-top: 1rem; }
+      #theme-heo .moli-about-stat-grid small { display: block; font-size: 0.75rem; opacity: 0.65; }
+      #theme-heo .moli-about-stat-grid b { display: block; font-size: 1.9rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+      #theme-heo .moli-about-profile {
+        grid-column: span 12;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem 3rem;
+        min-height: 0;
+      }
+      #theme-heo .moli-about-profile-value {
+        margin-top: 0.25rem;
+        font-size: 1.8rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, #f08c00, #e64980);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      #theme-heo .moli-about-motto { grid-column: span 5; }
+      #theme-heo .moli-about-motto .is-light { color: #9ca3af; }
+      .dark #theme-heo .moli-about-motto .is-light { color: #6b7280; }
+      #theme-heo .moli-about-specialty {
+        grid-column: span 7;
+        border: 0;
+        background: linear-gradient(120deg, #f72fd0 0%, #ff4d7d 100%);
+        color: #fff;
+      }
+      #theme-heo .moli-about-specialty .moli-about-label { color: rgba(255, 255, 255, 0.75); }
+      #theme-heo .moli-about-specialty .moli-about-big { font-size: 1.75rem; }
+      /* 和参考一样，单数行浅一点 */
+      #theme-heo .moli-about-specialty .moli-about-big > div:nth-child(odd) { opacity: 0.6; }
+
+      /* 带图的卡片：图片铺满，文字压在下面的渐变上 */
+      #theme-heo .moli-about-media { min-height: 18rem; border: 0; color: #fff; background: #1c1c1e; }
+      #theme-heo .moli-about-media::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.05) 40%, rgba(0, 0, 0, 0.55) 100%);
+        pointer-events: none;
+      }
+      #theme-heo .moli-about-media .moli-about-label { color: rgba(255, 255, 255, 0.8); }
+      #theme-heo .moli-about-media-text { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; min-height: 14.8rem; }
+      #theme-heo .moli-about-media-bg,
+      #theme-heo .moli-about-poster-strip { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #theme-heo .moli-about-media-bg { object-fit: cover; transition: transform 0.6s; }
+      #theme-heo .moli-about-media:hover .moli-about-media-bg { transform: scale(1.04); }
+      #theme-heo .moli-about-poster-strip { display: flex; }
+      #theme-heo .moli-about-poster-strip img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; transition: flex-grow 0.5s; }
+      #theme-heo .moli-about-poster-strip img:hover { flex-grow: 1.6; }
+      #theme-heo .moli-about-posters { grid-column: span 5; }
+      #theme-heo .moli-about-posters.is-wide { grid-column: span 7; }
+      #theme-heo .moli-about-photo { grid-column: span 7; }
+      #theme-heo .moli-about-media-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: auto;
+        font-size: 0.9rem;
+      }
+      #theme-heo .moli-about-go {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.25rem 0.85rem 0.25rem 0.25rem;
+        gap: 0.4rem;
+        padding: 0.35rem 0.9rem;
         border-radius: 999px;
-        background: var(--heo-color-card-muted);
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        font-weight: 600;
+        transition: background-color 0.3s, color 0.3s;
       }
-      .dark #theme-heo .moli-skill { background: #2c2c2e; }
-      #theme-heo .moli-skill-icon {
+      #theme-heo a.moli-about-card:hover .moli-about-go { background: #fff; color: #111; }
+
+      #theme-heo .moli-about-gear { grid-column: span 5; display: flex; flex-direction: column; }
+      #theme-heo .moli-about-gear-items {
         display: flex;
         align-items: center;
-        justify-content: center;
-        width: 2rem;
-        height: 2rem;
-        border-radius: 999px;
-      }
-      #theme-heo .moli-skill-icon img { width: 1.15rem; height: 1.15rem; }
-      #theme-heo .moli-more-link {
-        display: flex;
-        align-items: center;
+        justify-content: space-around;
         gap: 0.75rem;
-        padding: 0.75rem 0.25rem;
-        border-bottom: 1px dashed #e3e8f7;
-        transition: color 0.3s;
+        height: 7rem;
+        margin: 1rem 0;
       }
-      .dark #theme-heo .moli-more-link { border-color: #3d3d3f; }
-      #theme-heo .moli-more-link:last-child { border-bottom: 0; }
-      #theme-heo .moli-more-link:hover { color: var(--heo-color-primary); }
-      .dark #theme-heo .moli-more-link:hover { color: var(--heo-color-accent); }
+      #theme-heo .moli-about-gear-items img { min-width: 0; max-width: 33%; max-height: 100%; object-fit: contain; transition: transform 0.4s; }
+      #theme-heo .moli-about-gear:hover .moli-about-gear-items img { transform: translateY(-4px); }
+      #theme-heo .moli-about-gear .moli-about-go { background: var(--heo-color-card-muted); }
+      .dark #theme-heo .moli-about-gear .moli-about-go { background: rgba(255, 255, 255, 0.1); }
+
+      @media (max-width: 1023px) {
+        #theme-heo .moli-about-grid > * { grid-column: span 6 !important; }
+        #theme-heo .moli-about-grid > .moli-about-slogan,
+        #theme-heo .moli-about-grid > .moli-about-profile { grid-column: span 12 !important; }
+      }
+      @media (max-width: 767px) {
+        #theme-heo .moli-about-top { grid-template-columns: 1fr; }
+        #theme-heo .moli-about-avatar { order: -1; margin: 0 auto; }
+        #theme-heo .moli-about-tags { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+        #theme-heo .moli-about-tags.is-left,
+        #theme-heo .moli-about-tags.is-right { align-items: center; }
+        #theme-heo .moli-about-tags li:nth-child(even) { margin: 0 !important; }
+        #theme-heo .moli-about-grid > * { grid-column: span 12 !important; }
+        #theme-heo .moli-about-card { padding: 1.4rem 1.5rem; }
+        #theme-heo .moli-about-big { font-size: 1.7rem; }
+        #theme-heo .moli-about-name { font-size: 2rem; }
+        #theme-heo .moli-about-specialty .moli-about-big { font-size: 1.3rem; }
+        #theme-heo .moli-about-slogan { min-height: 11rem; }
+        #theme-heo .moli-about-marquee { margin: 1rem -1.5rem 0; }
+        #theme-heo .moli-about-socials { position: static; margin-top: 1rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #theme-heo .moli-about-marquee-row,
+        #theme-heo .moli-about-word span { animation: none; }
+      }
 
       body {
         background-color: var(--heo-color-bg, ${bgColor});
