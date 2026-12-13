@@ -2276,6 +2276,7 @@ const Style = () => {
         background: linear-gradient(120deg, #f72fd0 0%, #ff4d7d 100%);
         color: #fff;
       }
+      .dark #theme-heo .moli-about-specialty { background: linear-gradient(120deg, #b8249c 0%, #cc3a62 100%); }
       #theme-heo .moli-about-specialty .moli-about-label { color: rgba(255, 255, 255, 0.75); }
       #theme-heo .moli-about-specialty .moli-about-big { font-size: 1.75rem; }
       /* 和参考一样，单数行浅一点 */
