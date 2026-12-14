@@ -45,6 +45,7 @@ import SideRight from './components/SideRight'
 import EssayBar from './components/EssayBar'
 import { getSpecialPage } from './components/special'
 import CONFIG from './config'
+import { oldLinkTarget } from './lib/oldLinks'
 import { Style } from './style'
 import AISummary from '@/components/AISummary'
 import ArticleExpirationNotice from '@/components/ArticleExpirationNotice'
@@ -388,6 +389,14 @@ const LayoutSlug = props => {
 const Layout404 = props => {
   // const { meta, siteInfo } = props
   const { onLoading, fullWidth } = useGlobal()
+  // 旧博客的文章地址：跳到新博客里的同一篇
+  const [moving, setMoving] = useState(false)
+  useEffect(() => {
+    const target = oldLinkTarget(window.location.pathname)
+    if (!target) return
+    setMoving(true)
+    window.location.replace(target)
+  }, [])
   return (
     <>
       {/* 主区块 */}
@@ -419,7 +428,9 @@ const Layout404 = props => {
                 <h1 className='error-title font-extrabold md:text-9xl text-7xl dark:text-white'>
                   404
                 </h1>
-                <div className='dark:text-white'>请尝试站内搜索寻找文章</div>
+                <div className='dark:text-white'>
+                  {moving ? '这篇文章搬家了，正在跳转…' : '请尝试站内搜索寻找文章'}
+                </div>
                 <SmartLink href='/'>
                   <button className='bg-[var(--heo-color-primary)] py-2 px-4 text-[var(--heo-color-primary-text)] shadow rounded-lg hover:bg-[var(--heo-color-primary-hover)] hover:shadow-md duration-200 transition-all'>
                     回到主页
