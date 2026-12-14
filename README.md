@@ -6,7 +6,7 @@
 
 在 Notion 里写文章，自动发布成博客。基于 [NotionNext](https://github.com/notionnext-org/NotionNext) 4.11 二次开发，主题是自己写的 **moli**。
 
-[在线访问](https://notion-next-moli721.vercel.app/) · [相册](https://notion-next-moli721.vercel.app/album) · [我的装备](https://notion-next-moli721.vercel.app/equipment) · [关于](https://notion-next-moli721.vercel.app/about)
+[在线访问](https://blog.moli721.xyz/) · [相册](https://blog.moli721.xyz/album) · [我的装备](https://blog.moli721.xyz/equipment) · [关于](https://blog.moli721.xyz/about)
 
 </div>
 
@@ -26,6 +26,7 @@
 - **资料卡**：流动渐变底，圆形头像慢慢转，右下角有状态表情；鼠标移上去换成自我介绍。底部是名字、签名和 GitHub、Bilibili、主页三个按钮。
 - **公告**：资料卡下面的公告卡片，内容在 Notion 里的「公告」页直接改。
 - **首页**：文章列表上方轮流显示最新几条说说。
+- **旧博客地址**：旧的 Firefly 博客（现在在 firefly.moli721.xyz）的文章地址 `/posts/…`，打开后会跳到新博客里的同一篇。
 - 白天、黑夜两种模式都做了适配，系统开了「减少动态效果」时会关掉大部分动画。
 
 ### 专属页面
@@ -37,7 +38,7 @@
 | 相册 | `/album` | 瀑布流照片墙，设计参考 Sooty 图库。可以按相册、颜色（自动分析照片主色）、关键词筛选，按日期排序或随机打乱；右侧信息面板显示主色色块、直方图；点开全屏看大图，可以放大、左右翻页 |
 | 我的装备 | `/equipment` | 设计参考 [kaanarici.com/objects](https://kaanarici.com/objects)。透明背景的产品图卡片，按分类筛选、按价格排序，点开看详情 |
 | 音乐馆 | `/music` | 玻璃卡片风格的歌单页，带全屏滚动歌词、进度条拖动，手机锁屏也能控制；会员歌和只能试听的歌会自动标出来并跳过 |
-| 追番 | `/bangumi` | 读 [Bangumi 番组计划](https://bgm.tv/) 上的公开收藏，按动画、书籍、游戏和在看、看过、想看分栏 |
+| 追番 | `/bangumi` | 读 [Bangumi 番组计划](https://bgm.tv/) 上的公开收藏，按动画、书籍、游戏和在看、看过、想看分栏；顶部是斜着滚动的封面海报墙 |
 | 说说 | `/essay` | 短动态，按时间倒序 |
 | 友链 | `/links` | 按分组显示朋友的网站 |
 | 关于 | `/about` | 个人介绍卡片、最近在看的番，加上页面正文 |
